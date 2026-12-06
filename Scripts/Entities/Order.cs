@@ -1,32 +1,12 @@
-using Godot;
-using System;
+namespace TheDemiurgesGame.Scripts.Entities;
 
-// all game entities with uniq id (player, order, region, item, unit, hero, destructible, etc)
-public class GameHandle
+public abstract class Order : GameHandle
 {
-    // autoincrement
-    public int Id { get; set; }
-}
+    // e.g. attack, move, stop
+    public string Name { get; }
 
-public class Order : GameHandle
-{
-    public string Name { get; set; }
-}
-
-// e.g. stop, cast stomp ability
-public class ImmediateOrder : Order
-{
-
-}
-
-// e.g. move, cast blizzard ability
-public class PointOrder : Order
-{
-
-}
-
-// e.g. attack, pickup item, cast fireball
-public class TargetOrder : Order
-{
-
+    public Order(string name)
+    {
+        this.Name = name;
+    }
 }
