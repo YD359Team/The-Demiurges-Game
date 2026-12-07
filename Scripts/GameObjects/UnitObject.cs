@@ -14,16 +14,69 @@ internal partial class UnitObject : CharacterBody2D
     public UnitDefinition Definition { get; set; } = HeroDefinitions.TestHero();
     public Unit WhichUnit { get; set; }
 
-    public UnitObject()
+    public override void _Ready()
     {
-        this.WhichUnit = new Unit()
+        if (this.Definition is HeroDefinition heroDef)
         {
-            Name = Definition.Name,
-            BaseAttackDamage = Definition.BaseAttackDamage,
-            MaxLife = Definition.MaxLife,
-            Life = Definition.MaxLife,
-            MaxMana = Definition.MaxMana,
-            Mana = Definition.MaxMana,
-        };
+            this.WhichUnit = new Hero()
+            {
+                Name = Definition.Name,
+                BaseAttackDamage = Definition.BaseAttackDamage,
+                AttackDiceSides = Definition.AttackDiceSides,
+                AttackDiceCount = Definition.AttackDiceCount,
+                AttackMode = Definition.AttackMode,
+                BaseAttackInterval = Definition.BaseAttackInterval,
+                AttackRange = Definition.AttackRange,
+                AttackMissileSpeed = Definition.AttackMissileSpeed,
+                AttackMissileTrajectory = Definition.AttackMissileTrajectory,
+                BaseArmor = Definition.BaseArmor,
+                BaseMagicResistance = Definition.BaseMagicResistance,
+                BaseStatusResistance = Definition.BaseStatusResistance,
+                BaseSlowResistance = Definition.BaseSlowResistance,
+                BaseMoveSpeed = Definition.BaseMoveSpeed,
+                TurnRate = Definition.TurnRate,
+                FacingAngle = Definition.FacingAngle,
+                MaxLife = Definition.MaxLife,
+                Life = Definition.MaxLife,
+                LifeRegeneration = Definition.LifeRegeneration,
+                MaxMana = Definition.MaxMana,
+                Mana = Definition.MaxMana,
+                ManaRegeneration = Definition.ManaRegeneration,
+                PersonalName = heroDef.PersonalName,
+                PrimaryAttribute = heroDef.PrimaryAttribute,
+                Strength = heroDef.Strength,
+                Agility = heroDef.Agility,
+                Intelligence = heroDef.Intelligence,
+                Level = heroDef.Level,
+            };
+        }
+        else
+        {
+            this.WhichUnit = new Unit()
+            {
+                Name = Definition.Name,
+                BaseAttackDamage = Definition.BaseAttackDamage,
+                AttackDiceSides = Definition.AttackDiceSides,
+                AttackDiceCount = Definition.AttackDiceCount,
+                AttackMode = Definition.AttackMode,
+                BaseAttackInterval = Definition.BaseAttackInterval,
+                AttackRange = Definition.AttackRange,
+                AttackMissileSpeed = Definition.AttackMissileSpeed,
+                AttackMissileTrajectory = Definition.AttackMissileTrajectory,
+                BaseArmor = Definition.BaseArmor,
+                BaseMagicResistance = Definition.BaseMagicResistance,
+                BaseStatusResistance = Definition.BaseStatusResistance,
+                BaseSlowResistance = Definition.BaseSlowResistance,
+                BaseMoveSpeed = Definition.BaseMoveSpeed,
+                TurnRate = Definition.TurnRate,
+                FacingAngle = Definition.FacingAngle,
+                MaxLife = Definition.MaxLife,
+                Life = Definition.MaxLife,
+                LifeRegeneration = Definition.LifeRegeneration,
+                MaxMana = Definition.MaxMana,
+                Mana = Definition.MaxMana, 
+                ManaRegeneration = Definition.ManaRegeneration
+            };
+        }
     }
 }

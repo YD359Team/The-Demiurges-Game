@@ -13,7 +13,7 @@ public partial class HeroDefinition : UnitDefinition
     public int Level { get; set; }
 
     [Export]
-    public PrimaryAttributes PrimaryAttribute;
+    public PrimaryAttributes PrimaryAttribute { get; set; }
     [Export]
     public float Strength { get; set; }
     [Export]

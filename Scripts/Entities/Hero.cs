@@ -13,7 +13,7 @@ public class Hero : Unit
     public int Level { get; set; }
     public int Experience { get; set; }
 
-    public PrimaryAttributes PrimaryAttribute;
+    public PrimaryAttributes PrimaryAttribute { get; set; }
     public float Strength { get; set; }
     public float Agility { get; set; }
     public float Intelligence { get; set; }
