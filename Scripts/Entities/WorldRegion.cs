@@ -1,6 +1,5 @@
 namespace TheDemiurgesGame.Scripts.Entities;
 
-// point in world space
 // rectangle in world space
 public readonly struct WorldRegion
 {

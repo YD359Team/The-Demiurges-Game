@@ -4,5 +4,8 @@
 
 [node name="TestScene" type="Node2D" unique_id=649267857]
 
-[node name="Unit" parent="." unique_id=1316964194 instance=ExtResource("1_3xus0")]
-position = Vector2(321, 319)
+[node name="Unit1" parent="." unique_id=1316964194 instance=ExtResource("1_3xus0")]
+position = Vector2(119, 527)
+
+[node name="Unit2" parent="." unique_id=1294372689 instance=ExtResource("1_3xus0")]
+position = Vector2(1025, 120)

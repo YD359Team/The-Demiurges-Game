@@ -10,6 +10,9 @@ namespace TheDemiurgesGame.Scripts.Definitions;
 public partial class UnitDefinition : Resource
 {
     [Export]
+    public PlayerDefinition OwningPlayer { get; set; }
+
+    [Export]
     public string Name { get; set; }
 
     [Export]

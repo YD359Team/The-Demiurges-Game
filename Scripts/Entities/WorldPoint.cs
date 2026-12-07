@@ -1,5 +1,6 @@
 namespace TheDemiurgesGame.Scripts.Entities;
 
+// point in world space
 public readonly struct WorldPoint
 {
     public readonly float X { get; }

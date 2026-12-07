@@ -1,9 +1,15 @@
-namespace TheDemiurgesGame.Scripts.Entities;
+using TheDemiurgesGame.Scripts.Enums;
 
-// point in world space
-// rectangle in world space
+namespace TheDemiurgesGame.Scripts.Entities;
 
 public class Player : GameHandle
 {
+    public PlayerColors Color { get; }
     public int PlayerId { get; }
+
+    public Player(PlayerColors color, int playerId)
+    {
+        Color = color;
+        PlayerId = playerId;
+    }
 }
