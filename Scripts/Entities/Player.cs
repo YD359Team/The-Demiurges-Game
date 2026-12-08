@@ -4,10 +4,10 @@ namespace TheDemiurgesGame.Scripts.Entities;
 
 public class Player : GameHandle
 {
-    public PlayerColors Color { get; }
     public int PlayerId { get; }
+    public PlayerColors Color { get; }
 
-    public Player(PlayerColors color, int playerId)
+    public Player(int playerId, PlayerColors color)
     {
         Color = color;
         PlayerId = playerId;

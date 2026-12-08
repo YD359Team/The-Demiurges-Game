@@ -25,5 +25,6 @@ internal partial class UnitObject : CharacterBody2D
         {
             this.WhichUnit = Definition.ToUnit();
         }
+        this.WhichUnit.OwningPlayer = Definition.OwningPlayer.ToPlayer();
     }
 }
