@@ -19,65 +19,11 @@ internal partial class UnitObject : CharacterBody2D
     {
         if (this.Definition is HeroDefinition heroDef)
         {
-            this.WhichUnit = new Hero()
-            {
-                Name = Definition.Name,
-                BaseAttackDamage = Definition.BaseAttackDamage,
-                AttackDiceSides = Definition.AttackDiceSides,
-                AttackDiceCount = Definition.AttackDiceCount,
-                AttackMode = Definition.AttackMode,
-                BaseAttackInterval = Definition.BaseAttackInterval,
-                AttackRange = Definition.AttackRange,
-                AttackMissileSpeed = Definition.AttackMissileSpeed,
-                AttackMissileTrajectory = Definition.AttackMissileTrajectory,
-                BaseArmor = Definition.BaseArmor,
-                BaseMagicResistance = Definition.BaseMagicResistance,
-                BaseStatusResistance = Definition.BaseStatusResistance,
-                BaseSlowResistance = Definition.BaseSlowResistance,
-                BaseMoveSpeed = Definition.BaseMoveSpeed,
-                TurnRate = Definition.TurnRate,
-                FacingAngle = Definition.FacingAngle,
-                MaxLife = Definition.MaxLife,
-                Life = Definition.MaxLife,
-                LifeRegeneration = Definition.LifeRegeneration,
-                MaxMana = Definition.MaxMana,
-                Mana = Definition.MaxMana,
-                ManaRegeneration = Definition.ManaRegeneration,
-                PersonalName = heroDef.PersonalName,
-                PrimaryAttribute = heroDef.PrimaryAttribute,
-                Strength = heroDef.Strength,
-                Agility = heroDef.Agility,
-                Intelligence = heroDef.Intelligence,
-                Level = heroDef.Level,
-            };
+            this.WhichUnit = heroDef.ToHero();
         }
         else
         {
-            this.WhichUnit = new Unit()
-            {
-                Name = Definition.Name,
-                BaseAttackDamage = Definition.BaseAttackDamage,
-                AttackDiceSides = Definition.AttackDiceSides,
-                AttackDiceCount = Definition.AttackDiceCount,
-                AttackMode = Definition.AttackMode,
-                BaseAttackInterval = Definition.BaseAttackInterval,
-                AttackRange = Definition.AttackRange,
-                AttackMissileSpeed = Definition.AttackMissileSpeed,
-                AttackMissileTrajectory = Definition.AttackMissileTrajectory,
-                BaseArmor = Definition.BaseArmor,
-                BaseMagicResistance = Definition.BaseMagicResistance,
-                BaseStatusResistance = Definition.BaseStatusResistance,
-                BaseSlowResistance = Definition.BaseSlowResistance,
-                BaseMoveSpeed = Definition.BaseMoveSpeed,
-                TurnRate = Definition.TurnRate,
-                FacingAngle = Definition.FacingAngle,
-                MaxLife = Definition.MaxLife,
-                Life = Definition.MaxLife,
-                LifeRegeneration = Definition.LifeRegeneration,
-                MaxMana = Definition.MaxMana,
-                Mana = Definition.MaxMana, 
-                ManaRegeneration = Definition.ManaRegeneration
-            };
+            this.WhichUnit = Definition.ToUnit();
         }
     }
 }

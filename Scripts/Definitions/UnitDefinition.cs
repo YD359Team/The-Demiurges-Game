@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TheDemiurgesGame.Scripts.Entities;
 using TheDemiurgesGame.Scripts.Enums;
 
 namespace TheDemiurgesGame.Scripts.Definitions;
@@ -56,4 +57,33 @@ public partial class UnitDefinition : Resource
     public float TurnRate { get; set; }
     [Export]
     public float FacingAngle { get; set; }
+
+    public Unit ToUnit()
+    {
+        return new Unit()
+        {
+            Name = this.Name,
+            BaseAttackDamage = this.BaseAttackDamage,
+            AttackDiceSides = this.AttackDiceSides,
+            AttackDiceCount = this.AttackDiceCount,
+            AttackMode = this.AttackMode,
+            BaseAttackInterval = this.BaseAttackInterval,
+            AttackRange = this.AttackRange,
+            AttackMissileSpeed = this.AttackMissileSpeed,
+            AttackMissileTrajectory = this.AttackMissileTrajectory,
+            BaseArmor = this.BaseArmor,
+            BaseMagicResistance = this.BaseMagicResistance,
+            BaseStatusResistance = this.BaseStatusResistance,
+            BaseSlowResistance = this.BaseSlowResistance,
+            BaseMoveSpeed = this.BaseMoveSpeed,
+            TurnRate = this.TurnRate,
+            FacingAngle = this.FacingAngle,
+            MaxLife = this.MaxLife,
+            Life = this.MaxLife,
+            LifeRegeneration = this.LifeRegeneration,
+            MaxMana = this.MaxMana,
+            Mana = this.MaxMana,
+            ManaRegeneration = this.ManaRegeneration
+        };
+    }
 }
