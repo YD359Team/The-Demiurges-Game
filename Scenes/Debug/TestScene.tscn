@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://be08hmex2lagb"]
 
 [ext_resource type="PackedScene" uid="uid://c6350l1xy58tj" path="res://Scenes/GameObjects/Unit.tscn" id="1_3xus0"]
+[ext_resource type="PackedScene" uid="uid://byhi443vc3kll" path="res://Scenes/GameObjects/Player.tscn" id="2_f7ioa"]
 
 [node name="TestScene" type="Node2D" unique_id=649267857]
 
@@ -11,3 +12,5 @@ position = Vector2(119, 527)
 
 [node name="Unit2" parent="." unique_id=1294372689 instance=ExtResource("1_3xus0")]
 position = Vector2(1025, 120)
+
+[node name="Player" parent="." unique_id=1835436356 instance=ExtResource("2_f7ioa")]
