@@ -33,7 +33,7 @@ public partial class UnitObject : CharacterBody2D
     {
         if (this.IsSelected)
         {
-            DrawArc(Vector2.Zero, 40, 0, Mathf.Tau, 64, Colors.LimeGreen, 2.0f);
+            DrawArc(Vector2.Zero, 100, 0, Mathf.Tau, 64, Colors.LimeGreen, 2.0f);
         }
     }
 }

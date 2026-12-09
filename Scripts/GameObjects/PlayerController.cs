@@ -49,9 +49,10 @@ public partial class PlayerController : Node
                 if (this.SelectedUnit is not null)
                 {
                     this.SelectedUnitObject.IsSelected = false;
+                    this.SelectedUnitObject.QueueRedraw();
                 }
 
-                GD.Print("Selected unit: " + this.SelectedUnit.Name);
+                GD.Print("Selected unit: " + unit.Name);
 
                 // select unit
                 this.SelectedUnitObject = unit;
