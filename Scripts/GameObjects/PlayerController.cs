@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using TheDemiurgesGame.Scripts.Definitions;
 using TheDemiurgesGame.Scripts.Entities;
+using TheDemiurgesGame.Scripts.Helpers;
 
 namespace TheDemiurgesGame.Scripts.GameObjects;
 
@@ -28,13 +29,20 @@ public partial class PlayerController : Node
     {
         if (e is InputEventMouseButton mouseBtnEvent)
         {
+            if (!mouseBtnEvent.Pressed) return;
+
             Vector2 worldPoint = this.MainCamera.GetGlobalMousePosition();
             if (mouseBtnEvent.ButtonIndex == MouseButton.Left)
             {
-                if (!mouseBtnEvent.Pressed) return;
                 // find unit
+                var unit = WorldHelper.FindGameObjectAtPosition<UnitObject>(worldPoint, this.MainCamera.GetWorld2D().DirectSpaceState);
+                if (unit is null) return;
+
                 // check owner
+                if (unit.WhichUnit.OwningPlayer != this.WhichPlayer) return;
+
                 // select unit
+                this.SelectedUnit = unit.WhichUnit;
             }
             else if (mouseBtnEvent.ButtonIndex == MouseButton.Right)
             {
