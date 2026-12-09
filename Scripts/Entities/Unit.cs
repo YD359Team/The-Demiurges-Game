@@ -30,4 +30,25 @@ public class Unit : DamageableWidget
     public float BaseMoveSpeed { get; set; }
     public float TurnRate { get; set; }
     public float FacingAngle { get; set; }
+
+    // temporary simple and lazy implementation!
+    public bool IsEnemyOf(Unit whichUnit)
+    {
+        return this.OwningPlayer != whichUnit.OwningPlayer;
+    }
+
+    public void IssueImmediateOrder(ImmediateOrder order)
+    {
+
+    }
+
+    public void IssuePointOrder(PointOrder order)
+    {
+
+    }
+
+    public void IssueTargetOrder(TargetOrder order)
+    {
+
+    }
 }

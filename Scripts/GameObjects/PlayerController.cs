@@ -63,7 +63,31 @@ public partial class PlayerController : Node
             else if (mouseBtnEvent.ButtonIndex == MouseButton.Right)
             {
                 if (this.SelectedUnit is null) return;
-                // issue order
+
+                // find unit
+                var targetUnit = WorldHelper.FindGameObjectAtPosition<UnitObject>(worldPoint, this.MainCamera.GetWorld2D().DirectSpaceState);
+                if (targetUnit is not null)
+                {
+                    // no issue self-to-self
+                    if (this.SelectedUnit == targetUnit.WhichUnit) return;
+
+                    // if target - enemy
+                    if (this.SelectedUnit.IsEnemyOf(targetUnit.WhichUnit))
+                    {
+                        // issue attack order
+                        this.SelectedUnit.IssueTargetOrder(Orders.Attack(targetUnit.WhichUnit));
+                        GD.Print("Issue attack: " + targetUnit.WhichUnit.Name);
+                    }
+                    return;
+                }
+                else
+                {
+                    // issue move order
+                    this.SelectedUnit.IssuePointOrder(Orders.Move(worldPoint.X, worldPoint.Y));
+                    GD.Print("Issue move to: " + worldPoint);
+                    return;
+                }
+
             }
         }
         base._UnhandledInput(e);
