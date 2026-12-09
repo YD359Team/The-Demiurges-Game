@@ -14,6 +14,7 @@ public partial class PlayerController : Node
     public PlayerDefinition Definition { get; set; }
     public Player WhichPlayer { get; set; }
 
+    public UnitObject? SelectedUnitObject { get; set; }
     public Unit? SelectedUnit { get; set; }
 
     private Camera2D MainCamera;
@@ -41,9 +42,17 @@ public partial class PlayerController : Node
                 // check owner
                 if (unit.WhichUnit.OwningPlayer != this.WhichPlayer) return;
 
+                // clear old selection circle
+                if (this.SelectedUnit is not null)
+                {
+                    this.SelectedUnitObject.IsSelected = false;
+                }
+
                 // select unit
+                this.SelectedUnitObject = unit;
                 this.SelectedUnit = unit.WhichUnit;
                 unit.IsSelected = true;
+                unit.QueueRedraw();
             }
             else if (mouseBtnEvent.ButtonIndex == MouseButton.Right)
             {

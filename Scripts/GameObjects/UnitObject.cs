@@ -9,7 +9,7 @@ using TheDemiurgesGame.Scripts.StaticData;
 
 namespace TheDemiurgesGame.Scripts.GameObjects;
 
-internal partial class UnitObject : CharacterBody2D
+public partial class UnitObject : CharacterBody2D
 {
     [Export]
     public UnitDefinition Definition { get; set; } = HeroDefinitions.TestHero();
