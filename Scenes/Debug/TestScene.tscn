@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c6350l1xy58tj" path="res://Scenes/GameObjects/Unit.tscn" id="1_3xus0"]
 [ext_resource type="PackedScene" uid="uid://byhi443vc3kll" path="res://Scenes/GameObjects/Player.tscn" id="2_f7ioa"]
+[ext_resource type="Script" uid="uid://ct5mr07r171fo" path="res://Scripts/Definitions/PlayerDefinition.cs" id="3_4pq2m"]
+
+[sub_resource type="Resource" id="Resource_4pq2m"]
+script = ExtResource("3_4pq2m")
+metadata/_custom_type_script = "uid://ct5mr07r171fo"
 
 [node name="TestScene" type="Node2D" unique_id=649267857]
 
@@ -14,3 +19,4 @@ position = Vector2(119, 527)
 position = Vector2(1025, 120)
 
 [node name="Player" parent="." unique_id=1835436356 instance=ExtResource("2_f7ioa")]
+Definition = SubResource("Resource_4pq2m")
