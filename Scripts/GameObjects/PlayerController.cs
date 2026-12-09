@@ -19,7 +19,7 @@ public partial class PlayerController : Node
 
     public override void _Ready()
     {
-        this.MainCamera = GetTree().Root.GetNode<Camera2D>("Camera2D");
+        this.MainCamera = GetViewport().GetCamera2D();
         this.WhichPlayer = this.Definition.ToPlayer();
         base._Ready();
     }
