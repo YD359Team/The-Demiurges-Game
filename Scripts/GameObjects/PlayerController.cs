@@ -43,6 +43,7 @@ public partial class PlayerController : Node
 
                 // select unit
                 this.SelectedUnit = unit.WhichUnit;
+                unit.IsSelected = true;
             }
             else if (mouseBtnEvent.ButtonIndex == MouseButton.Right)
             {
