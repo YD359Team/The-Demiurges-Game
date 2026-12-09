@@ -5,13 +5,14 @@ using System.Text;
 using TheDemiurgesGame.Scripts.Definitions;
 using TheDemiurgesGame.Scripts.Entities;
 using TheDemiurgesGame.Scripts.Helpers;
+using TheDemiurgesGame.Scripts.StaticData;
 
 namespace TheDemiurgesGame.Scripts.GameObjects;
 
 public partial class PlayerController : Node
 {
     [Export]
-    public PlayerDefinition Definition { get; set; }
+    public PlayerDefinition Definition { get; set; } = PlayerDefinitions.Player1;
     public Player WhichPlayer { get; set; }
 
     public UnitObject? SelectedUnitObject { get; set; }
@@ -33,6 +34,8 @@ public partial class PlayerController : Node
             if (!mouseBtnEvent.Pressed) return;
 
             Vector2 worldPoint = this.MainCamera.GetGlobalMousePosition();
+            GD.Print("Click on: " + worldPoint);
+
             if (mouseBtnEvent.ButtonIndex == MouseButton.Left)
             {
                 // find unit
@@ -47,6 +50,8 @@ public partial class PlayerController : Node
                 {
                     this.SelectedUnitObject.IsSelected = false;
                 }
+
+                GD.Print("Selected unit: " + this.SelectedUnit.Name);
 
                 // select unit
                 this.SelectedUnitObject = unit;
