@@ -31,6 +31,9 @@ public class Unit : DamageableWidget
     public float TurnRate { get; set; }
     public float FacingAngle { get; set; }
 
+    // temporary without order queue
+    public Order? CurrentOrder { get; set; }
+
     // temporary simple and lazy implementation!
     public bool IsEnemyOf(Unit whichUnit)
     {
@@ -39,16 +42,16 @@ public class Unit : DamageableWidget
 
     public void IssueImmediateOrder(ImmediateOrder order)
     {
-
+        this.CurrentOrder = order;
     }
 
     public void IssuePointOrder(PointOrder order)
     {
-
+        this.CurrentOrder = order;
     }
 
     public void IssueTargetOrder(TargetOrder order)
     {
-
+        this.CurrentOrder = order;
     }
 }
