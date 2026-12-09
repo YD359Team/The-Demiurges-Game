@@ -15,13 +15,23 @@ public partial class PlayerController : Node
 
     public Unit? SelectedUnit { get; set; }
 
-    public override void _Input(InputEvent e)
+    private Camera2D MainCamera;
+
+    public override void _Ready()
+    {
+        this.MainCamera = GetTree().Root.GetNode<Camera2D>("Camera2D");
+        this.WhichPlayer = this.Definition.ToPlayer();
+        base._Ready();
+    }
+
+    public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventMouseButton mouseBtnEvent)
         {
-            Vector2 worldPoint = mouseBtnEvent.GlobalPosition;
+            Vector2 worldPoint = this.MainCamera.GetGlobalMousePosition();
             if (mouseBtnEvent.ButtonIndex == MouseButton.Left)
             {
+                if (!mouseBtnEvent.Pressed) return;
                 // find unit
                 // check owner
                 // select unit
@@ -32,6 +42,6 @@ public partial class PlayerController : Node
                 // issue order
             }
         }
-        base._Input(e);
+        base._UnhandledInput(e);
     }
 }
