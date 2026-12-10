@@ -14,6 +14,9 @@ public partial class UnitObject : CharacterBody2D
     [Export]
     public UnitDefinition Definition { get; set; } = HeroDefinitions.TestHero();
     public Unit WhichUnit { get; set; }
+    [Export]
+    public PlayerDefinition OwningPlayerDefinition { get; set; } = PlayerDefinitions.Player1;
+    public Player OwningPlayer;
     public bool IsSelected { get; set; }
 
     public override void _Ready()
@@ -26,7 +29,7 @@ public partial class UnitObject : CharacterBody2D
         {
             this.WhichUnit = Definition.ToUnit();
         }
-        this.WhichUnit.OwningPlayer = Definition.OwningPlayer.ToPlayer();
+        this.WhichUnit.OwningPlayer = this.OwningPlayerDefinition.ToPlayer();
     }
 
     public override void _Draw()

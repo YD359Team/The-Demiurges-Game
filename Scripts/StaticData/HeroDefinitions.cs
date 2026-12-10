@@ -10,7 +10,6 @@ public static class HeroDefinitions
 {
     public static HeroDefinition TestHero() => new HeroDefinition()
     {
-        OwningPlayer = PlayerDefinitions.Player1,
         Name = "Hero",
         BaseAttackDamage = 20,
         AttackDiceSides = 6,
