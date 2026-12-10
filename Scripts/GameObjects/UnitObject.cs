@@ -38,5 +38,32 @@ public partial class UnitObject : CharacterBody2D
         {
             DrawArc(Vector2.Zero, 100, 0, Mathf.Tau, 64, Colors.LimeGreen, 2.0f);
         }
+
+        if (this.WhichUnit.CurrentOrder is not null)
+        {
+            if (this.WhichUnit.CurrentOrder is PointOrder ptOrder)
+            {
+                Vector2 worldTarget = new(
+                        ptOrder.WorldTarget.X,
+                        ptOrder.WorldTarget.Y
+                    );
+
+                Vector2 localTarget = ToLocal(worldTarget);
+
+                DrawLine(
+                    Vector2.Zero,
+                    localTarget,
+                    Colors.Yellow,
+                    2.0f,
+                    true
+                );
+
+                DrawCircle(
+                    localTarget,
+                    8,
+                    Colors.Yellow
+                );
+            }
+        }
     }
 }

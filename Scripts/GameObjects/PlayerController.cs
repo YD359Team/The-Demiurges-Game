@@ -91,6 +91,7 @@ public partial class PlayerController : Node
 
                     // issue move order
                     this.SelectedUnit.IssuePointOrder(Orders.Move(worldPoint.X, worldPoint.Y));
+                    this.SelectedUnitObject.QueueRedraw();
                     GD.Print("Issue move to: " + worldPoint);
                     return;
                 }
