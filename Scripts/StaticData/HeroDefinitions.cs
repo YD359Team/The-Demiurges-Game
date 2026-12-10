@@ -20,6 +20,7 @@ public static class HeroDefinitions
         BaseArmor = 1,
         MaxLife = 100,
         MaxMana = 100,
+        BaseMoveSpeed = 290,
         PersonalName = "John Doe",
         PrimaryAttribute = PrimaryAttributes.Agility,
         Strength = 20,

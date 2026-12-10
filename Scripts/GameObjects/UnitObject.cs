@@ -66,4 +66,23 @@ public partial class UnitObject : CharacterBody2D
             }
         }
     }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (this.WhichUnit.CurrentOrder is PointOrder ptOrder && ptOrder.Name == "move")
+        {
+            Vector2 position = this.Position;
+            Vector2 target = new(ptOrder.WorldTarget.X, ptOrder.WorldTarget.Y);
+            this.Velocity = position.DirectionTo(target) * this.WhichUnit.BaseMoveSpeed;
+            if (position.DistanceTo(target) > 10)
+            {
+                this.MoveAndSlide();
+            }
+            else
+            {
+                this.WhichUnit.CurrentOrder = Orders.Stop();
+            }
+            this.QueueRedraw();
+        }
+    }
 }
