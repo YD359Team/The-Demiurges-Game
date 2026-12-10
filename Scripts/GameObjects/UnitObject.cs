@@ -71,7 +71,7 @@ public partial class UnitObject : CharacterBody2D
     {
         if (this.WhichUnit.CurrentOrder is PointOrder ptOrder && ptOrder.Name == "move")
         {
-            Vector2 position = this.Position;
+            Vector2 position = this.GlobalPosition;
             Vector2 target = new(ptOrder.WorldTarget.X, ptOrder.WorldTarget.Y);
             this.Velocity = position.DirectionTo(target) * this.WhichUnit.BaseMoveSpeed;
             if (position.DistanceTo(target) > 10)
