@@ -68,12 +68,17 @@ public partial class PlayerController : Node
                 var targetUnit = WorldHelper.FindGameObjectAtPosition<UnitObject>(worldPoint, this.MainCamera.GetWorld2D().DirectSpaceState);
                 if (targetUnit is not null)
                 {
+                    GD.Print("Target unit is not null");
+
                     // no issue self-to-self
                     if (this.SelectedUnit == targetUnit.WhichUnit) return;
+
+                    GD.Print("Target unit is not self");
 
                     // if target - enemy
                     if (this.SelectedUnit.IsEnemyOf(targetUnit.WhichUnit))
                     {
+                        GD.Print("Clicked on enemy");
                         // issue attack order
                         this.SelectedUnit.IssueTargetOrder(Orders.Attack(targetUnit.WhichUnit));
                         GD.Print("Issue attack: " + targetUnit.WhichUnit.Name);
@@ -82,6 +87,8 @@ public partial class PlayerController : Node
                 }
                 else
                 {
+                    GD.Print("Target unit is null");
+
                     // issue move order
                     this.SelectedUnit.IssuePointOrder(Orders.Move(worldPoint.X, worldPoint.Y));
                     GD.Print("Issue move to: " + worldPoint);
