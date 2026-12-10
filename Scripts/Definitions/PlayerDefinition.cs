@@ -15,6 +15,11 @@ public partial class PlayerDefinition : Resource
     [Export]
     public PlayerColors Color { get; set; }
 
+    public PlayerDefinition()
+    {
+        this.ResourceLocalToScene = true;
+    }
+
     public Player ToPlayer()
     {
         if (Players.TryGetByPlayerId(this.PlayerId, out Player player))

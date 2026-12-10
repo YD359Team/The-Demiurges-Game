@@ -55,6 +55,11 @@ public partial class UnitDefinition : Resource
     [Export]
     public float FacingAngle { get; set; }
 
+    public UnitDefinition()
+    {
+        this.ResourceLocalToScene = true;
+    }
+
     public Unit ToUnit()
     {
         return new Unit()
