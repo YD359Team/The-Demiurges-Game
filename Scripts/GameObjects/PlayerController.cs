@@ -98,6 +98,10 @@ public partial class PlayerController : Node
 
             }
         }
+        else if (e is InputEventMouseMotion mouseMotion && mouseMotion.ButtonMask == MouseButtonMask.Middle)
+        {
+            // add mouse wheel handle
+        } 
         base._UnhandledInput(e);
     }
 }
