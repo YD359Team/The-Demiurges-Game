@@ -18,6 +18,11 @@ public partial class PlayerController : Node
     public UnitObject? SelectedUnitObject { get; set; }
     public Unit? SelectedUnit { get; set; }
 
+    [Export]
+    public int Gold { get; set; }
+    [Export]
+    public int Karma { get; set; }
+
     private Camera2D MainCamera;
 
     public override void _Ready()
