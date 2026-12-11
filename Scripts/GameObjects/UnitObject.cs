@@ -19,7 +19,6 @@ public partial class UnitObject : CharacterBody2D
     public PlayerDefinition OwningPlayerDefinition { get; set; } = PlayerDefinitions.Player1;
     public Player OwningPlayer;
     public bool IsSelected { get; set; }
-    public bool IsMoving { get; set; }
 
     public override void _Ready()
     {
@@ -71,7 +70,21 @@ public partial class UnitObject : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (this.IsMoving)
-            MovementSystem.Instance.Move(this);
+        if (this.WhichUnit.CurrentOrder is PointOrder ptOrder)
+        {
+            if (MovementSystem.Instance.MoveTowards(this, ptOrder.WorldTarget, 25))
+            {
+                this.WhichUnit.IssueImmediateOrder(Orders.Stop());
+            }
+            this.QueueRedraw();
+        }
+        else if (this.WhichUnit.CurrentOrder is TargetOrder targetOrder)
+        {
+            if (MovementSystem.Instance.MoveTowards(this, targetOrder.Target.Location, this.WhichUnit.AttackRange))
+            {
+                
+            }
+            this.QueueRedraw();
+        }
     }
 }

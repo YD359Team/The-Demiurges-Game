@@ -17,23 +17,27 @@ public class MovementSystem
 
     }
 
-    public void Move(UnitObject unit)
+    public bool MoveTowards(
+        UnitObject unit,
+        WorldPoint target,
+        float stoppingDistance)
     {
-        if (unit.WhichUnit.CurrentOrder is PointOrder ptOrder && ptOrder.Name == "move")
+        Vector2 position = unit.GlobalPosition;
+        Vector2 destination = new(target.X, target.Y);
+
+        float distance = position.DistanceTo(destination);
+
+        if (distance <= stoppingDistance)
         {
-            Vector2 position = unit.GlobalPosition;
-            Vector2 target = new(ptOrder.WorldTarget.X, ptOrder.WorldTarget.Y);
-            unit.Velocity = position.DirectionTo(target) * unit.WhichUnit.BaseMoveSpeed;
-            if (position.DistanceTo(target) > 10)
-            {
-                unit.MoveAndSlide();
-            }
-            else
-            {
-                unit.WhichUnit.CurrentOrder = Orders.Stop();
-                unit.IsMoving = false;
-            }
-            unit.QueueRedraw();
+            unit.Velocity = Vector2.Zero;
+            return true;
         }
+
+        Vector2 direction = position.DirectionTo(destination);
+
+        unit.Velocity = direction * unit.WhichUnit.BaseMoveSpeed;
+        unit.MoveAndSlide();
+
+        return false;
     }
 }
