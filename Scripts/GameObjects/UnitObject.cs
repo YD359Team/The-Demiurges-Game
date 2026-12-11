@@ -6,6 +6,7 @@ using TheDemiurgesGame.Scripts.Definitions;
 using TheDemiurgesGame.Scripts.Entities;
 using TheDemiurgesGame.Scripts.Enums;
 using TheDemiurgesGame.Scripts.StaticData;
+using TheDemiurgesGame.Scripts.Systems;
 
 namespace TheDemiurgesGame.Scripts.GameObjects;
 
@@ -18,6 +19,7 @@ public partial class UnitObject : CharacterBody2D
     public PlayerDefinition OwningPlayerDefinition { get; set; } = PlayerDefinitions.Player1;
     public Player OwningPlayer;
     public bool IsSelected { get; set; }
+    public bool IsMoving { get; set; }
 
     public override void _Ready()
     {
@@ -69,20 +71,7 @@ public partial class UnitObject : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (this.WhichUnit.CurrentOrder is PointOrder ptOrder && ptOrder.Name == "move")
-        {
-            Vector2 position = this.GlobalPosition;
-            Vector2 target = new(ptOrder.WorldTarget.X, ptOrder.WorldTarget.Y);
-            this.Velocity = position.DirectionTo(target) * this.WhichUnit.BaseMoveSpeed;
-            if (position.DistanceTo(target) > 10)
-            {
-                this.MoveAndSlide();
-            }
-            else
-            {
-                this.WhichUnit.CurrentOrder = Orders.Stop();
-            }
-            this.QueueRedraw();
-        }
+        if (this.IsMoving)
+            MovementSystem.Instance.Move(this);
     }
 }
