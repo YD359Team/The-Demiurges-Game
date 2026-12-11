@@ -24,6 +24,7 @@ public partial class PlayerController : Node
     public int Karma { get; set; }
 
     private Camera2D MainCamera;
+    private float CameraZoomFactor = 0.25f;
 
     public override void _Ready()
     {
@@ -100,13 +101,23 @@ public partial class PlayerController : Node
                     GD.Print("Issue move to: " + worldPoint);
                     return;
                 }
-
+            }
+            else if (mouseBtnEvent.ButtonIndex == MouseButton.WheelUp)
+            {
+                float factor = Math.Clamp(MainCamera.Zoom.X + CameraZoomFactor, 0.5f, 2f);
+                GD.Print("Old camera zoom: " + MainCamera.Zoom);
+                MainCamera.Zoom = new Vector2(factor, factor);
+                GD.Print("New camera zoom: " + MainCamera.Zoom);
+            }
+            else if (mouseBtnEvent.ButtonIndex == MouseButton.WheelDown)
+            {
+                float factor = Math.Clamp(MainCamera.Zoom.X - CameraZoomFactor, 0.5f, 2f);
+                GD.Print("Old camera zoom: " + MainCamera.Zoom);
+                MainCamera.Zoom = new Vector2(factor, factor);
+                GD.Print("New camera zoom: " + MainCamera.Zoom);
             }
         }
-        else if (e is InputEventMouseMotion mouseMotion && mouseMotion.ButtonMask == MouseButtonMask.Middle)
-        {
-            // add mouse wheel handle
-        } 
+        
         base._UnhandledInput(e);
     }
 }
