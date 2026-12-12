@@ -96,7 +96,6 @@ public partial class UnitObject : CharacterBody2D
             {
                 this.WhichUnit.IssueImmediateOrder(Orders.Stop());
             }
-            this.QueueRedraw();
         }
         else if (this.WhichUnit.CurrentOrder is TargetOrder targetOrder)
         {
@@ -104,9 +103,9 @@ public partial class UnitObject : CharacterBody2D
             {
                 
             }
-            this.QueueRedraw();
         }
         UpdateLocation();
+        this.QueueRedraw();
     }
 
     private void UpdateLocation()
