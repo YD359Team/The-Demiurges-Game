@@ -31,6 +31,7 @@ public partial class UnitObject : CharacterBody2D
             this.WhichUnit = Definition.ToUnit();
         }
         this.WhichUnit.OwningPlayer = this.OwningPlayerDefinition.ToPlayer();
+        this.UpdateLocation();
     }
 
     public override void _Draw()
@@ -86,5 +87,14 @@ public partial class UnitObject : CharacterBody2D
             }
             this.QueueRedraw();
         }
+        UpdateLocation();
+    }
+
+    private void UpdateLocation()
+    {
+        this.WhichUnit.Location = new WorldPoint(
+            this.GlobalPosition.X,
+            this.GlobalPosition.Y
+        );
     }
 }
