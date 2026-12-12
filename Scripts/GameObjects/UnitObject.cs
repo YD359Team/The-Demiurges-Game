@@ -66,6 +66,25 @@ public partial class UnitObject : CharacterBody2D
                     Colors.Yellow
                 );
             }
+            else if (this.WhichUnit.CurrentOrder is TargetOrder targetOrder)
+            {
+                Vector2 worldTarget = new(
+                        targetOrder.Target.Location.X,
+                        targetOrder.Target.Location.Y
+                    );
+
+                Vector2 localTarget = ToLocal(worldTarget);
+
+                DrawLine(
+                    Vector2.Zero,
+                    localTarget,
+                    Colors.Yellow,
+                    2.0f,
+                    true
+                );
+
+                DrawArc(localTarget, 100, 0, Mathf.Tau, 64, Colors.Yellow, 2.0f);
+            }
         }
     }
 
