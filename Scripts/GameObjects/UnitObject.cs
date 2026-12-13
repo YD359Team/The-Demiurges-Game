@@ -20,6 +20,8 @@ public partial class UnitObject : CharacterBody2D
     public Player OwningPlayer;
     public bool IsSelected { get; set; }
 
+    private TextureProgressBar ProgressBar;
+
     private float AttackCooldawn;
 
     public override void _Ready()
@@ -35,6 +37,8 @@ public partial class UnitObject : CharacterBody2D
         this.WhichUnit.OwningPlayer = this.OwningPlayerDefinition.ToPlayer();
         this.WhichUnit.AttackAvailable = this.WhichUnit.CanIssueAttack;
         this.UpdateLocation();
+        this.ProgressBar = GetParent().GetNode<TextureProgressBar>("PanelContainer/TextureProgressBar");
+        UpdateHealthBar();
     }
 
     public override void _Process(double delta)
@@ -135,5 +139,11 @@ public partial class UnitObject : CharacterBody2D
             this.GlobalPosition.X,
             this.GlobalPosition.Y
         );
+    }
+
+    private void UpdateHealthBar()
+    {
+        float onePercent = this.WhichUnit.MaxLife * 0.01f;
+        this.ProgressBar.Value = this.WhichUnit.Life / onePercent;
     }
 }

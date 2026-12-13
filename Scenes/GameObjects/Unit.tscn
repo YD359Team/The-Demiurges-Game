@@ -19,3 +19,12 @@ scale = Vector2(1, 1.001)
 shape = SubResource("RectangleShape2D_r1n6w")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1268179232]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=753275095]
+offset_left = -65.0
+offset_top = -87.0
+offset_right = 65.0
+offset_bottom = -71.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer" unique_id=1554784310]
+layout_mode = 2
