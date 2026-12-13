@@ -20,6 +20,8 @@ public partial class UnitObject : CharacterBody2D
     public Player OwningPlayer;
     public bool IsSelected { get; set; }
 
+    private float AttackCooldawn;
+
     public override void _Ready()
     {
         if (this.Definition is HeroDefinition heroDef)
@@ -31,7 +33,20 @@ public partial class UnitObject : CharacterBody2D
             this.WhichUnit = Definition.ToUnit();
         }
         this.WhichUnit.OwningPlayer = this.OwningPlayerDefinition.ToPlayer();
+        this.WhichUnit.AttackAvailable = this.WhichUnit.CanAttack;
         this.UpdateLocation();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (this.AttackCooldawn > 0)
+        {
+            this.AttackCooldawn -= (float)delta;
+        }
+        else
+        {
+            this.WhichUnit.AttackAvailable = true;
+        }
     }
 
     public override void _Draw()
@@ -102,7 +117,12 @@ public partial class UnitObject : CharacterBody2D
         {
             if (MovementSystem.Instance.MoveTowards(this, targetOrder.Target.Location, this.WhichUnit.AttackRange))
             {
-                
+                if (this.WhichUnit.CanAttack && this.WhichUnit.AttackAvailable)
+                {
+                    // try attacking
+                    this.WhichUnit.AttackAvailable = false;
+                    this.AttackCooldawn = this.WhichUnit.BaseAttackInterval;
+                }
             }
         }
         UpdateLocation();

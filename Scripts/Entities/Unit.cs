@@ -15,6 +15,8 @@ public class Unit : DamageableWidget
     public float BaseAttackInterval { get; set; }
     public AttackModes AttackMode { get; set; }
     public float AttackRange { get; set; }
+    // range for attack dont required moving to target
+    public float AttackRangeBuffer { get; set; }
     public float AttackMissileSpeed { get; set; }
     public float AttackMissileTrajectory { get; set; }
 
@@ -33,6 +35,9 @@ public class Unit : DamageableWidget
 
     // temporary without order queue
     public Order? CurrentOrder { get; set; }
+
+    public bool CanAttack => this.AttackMode != AttackModes.Melee;
+    public bool AttackAvailable { get; set; }
 
     // temporary simple and lazy implementation!
     public bool IsEnemyOf(Unit whichUnit)
