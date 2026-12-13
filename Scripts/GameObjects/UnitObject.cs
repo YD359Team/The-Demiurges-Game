@@ -33,7 +33,7 @@ public partial class UnitObject : CharacterBody2D
             this.WhichUnit = Definition.ToUnit();
         }
         this.WhichUnit.OwningPlayer = this.OwningPlayerDefinition.ToPlayer();
-        this.WhichUnit.AttackAvailable = this.WhichUnit.CanAttack;
+        this.WhichUnit.AttackAvailable = this.WhichUnit.CanIssueAttack;
         this.UpdateLocation();
     }
 
@@ -117,7 +117,7 @@ public partial class UnitObject : CharacterBody2D
         {
             if (MovementSystem.Instance.MoveTowards(this, targetOrder.Target.Location, this.WhichUnit.AttackRange))
             {
-                if (this.WhichUnit.CanAttack && this.WhichUnit.AttackAvailable)
+                if (this.WhichUnit.CanIssueAttack && this.WhichUnit.AttackAvailable)
                 {
                     // try attacking
                     this.WhichUnit.AttackAvailable = false;

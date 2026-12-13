@@ -36,7 +36,7 @@ public class Unit : DamageableWidget
     // temporary without order queue
     public Order? CurrentOrder { get; set; }
 
-    public bool CanAttack => this.AttackMode != AttackModes.Melee;
+    public bool CanIssueAttack => this.AttackMode != AttackModes.Unset;
     public bool AttackAvailable { get; set; }
 
     // temporary simple and lazy implementation!
