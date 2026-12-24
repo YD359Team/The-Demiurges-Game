@@ -22,9 +22,10 @@ shape = SubResource("RectangleShape2D_r1n6w")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=753275095]
 offset_left = -65.0
-offset_top = -87.0
+offset_top = -99.0
 offset_right = 65.0
-offset_bottom = -71.0
+offset_bottom = -72.0
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer" unique_id=1554784310]
+[node name="ProgressBar" type="ProgressBar" parent="PanelContainer" unique_id=435512872]
 layout_mode = 2
+size_flags_vertical = 1

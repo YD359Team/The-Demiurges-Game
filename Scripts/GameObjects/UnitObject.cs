@@ -20,7 +20,7 @@ public partial class UnitObject : CharacterBody2D
     public Player OwningPlayer;
     public bool IsSelected { get; set; }
 
-    private TextureProgressBar ProgressBar;
+    private ProgressBar ProgressBar;
 
     private float AttackCooldawn;
 
@@ -37,7 +37,7 @@ public partial class UnitObject : CharacterBody2D
         this.WhichUnit.OwningPlayer = this.OwningPlayerDefinition.ToPlayer();
         this.WhichUnit.AttackAvailable = this.WhichUnit.CanIssueAttack;
         this.UpdateLocation();
-        this.ProgressBar = GetParent().GetNode<TextureProgressBar>("PanelContainer/TextureProgressBar");
+        this.ProgressBar = GetNode<ProgressBar>("PanelContainer/ProgressBar");
         UpdateHealthBar();
     }
 
